@@ -11,7 +11,7 @@ const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
 // TODO: put your real data here
-const STUDENT = { name: 'Saida Tleugeldi', id: '251649', variant: 'N', domain: 'BMI (placeholder)' };
+const STUDENT = { name: 'Saida Tleugeldi', id: '251649', variant: '14', domain: 'BMI calculator' };
 
 const esc = (v) =>
   String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
