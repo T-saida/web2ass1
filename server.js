@@ -10,7 +10,7 @@ const { sendHtml, sendJson, readBody, parseQuery } = require('./lib/http-utils')
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
-// TODO: put your real data here
+
 const STUDENT = { name: 'Saida Tleugeldi', id: '251649', variant: '14', domain: 'BMI calculator' };
 
 const esc = (v) =>
@@ -25,7 +25,6 @@ function page(title, body) {
 <body><main>${body}</main>${footer}</body></html>`;
 }
 
-// Fills {{placeholders}} in public/index.html
 async function renderForm(values = {}, errors = {}) {
   const tpl = await fs.readFile(path.join(PUBLIC_DIR, 'index.html'), 'utf8');
   const summary = Object.keys(errors).length
@@ -55,7 +54,7 @@ async function resultPage(entry) {
 <h2>Last 10 calculations</h2><ul>${rows || '<li>No history yet</li>'}</ul>`);
 }
 
-// ---------- handlers ----------
+
 const handlers = {
   async home(req, res) {
     sendHtml(res, 200, await renderForm());
@@ -111,7 +110,7 @@ const handlers = {
   },
 };
 
-// Route table: "METHOD /path" -> handler
+
 const routes = new Map([
   ['GET /', handlers.home],
   ['GET /style.css', handlers.css],
@@ -127,7 +126,7 @@ async function route(req, res) {
   const handler = routes.get(`${req.method} ${url.pathname}`);
   if (handler) return handler(req, res, url);
 
-  // 404 and 405 are handled in one place
+ 
   const allowed = [...routes.keys()].filter((k) => k.split(' ')[1] === url.pathname).map((k) => k.split(' ')[0]);
   const isApi = url.pathname.startsWith('/api/');
   if (allowed.length) {
@@ -154,7 +153,7 @@ const server = http.createServer(async (req, res) => {
     if (err.status === 413) {
       return sendHtml(res, 413, page('413', '<h1>413 Payload Too Large</h1>'), { Connection: 'close' });
     }
-    console.error(err); // details only in the log, never in the response
+    console.error(err); 
     sendHtml(res, 500, page('500', '<h1>500 Internal Server Error</h1><p>Something went wrong.</p>'));
   }
 });
